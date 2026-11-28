@@ -1,0 +1,8 @@
+model,accuracy,precision,recall,f1,roc_auc,train_accuracy
+Baseline (most frequent),0.735,0.0,0.0,0.0,0.5,0.735
+KNN,0.763,0.558,0.53,0.543,0.781,0.842
+Naive Bayes,0.699,0.463,0.84,0.597,0.823,0.701
+Decision Tree,0.731,0.494,0.502,0.498,0.66,0.998
+Random Forest,0.784,0.621,0.476,0.539,0.822,0.998
+Logistic Regression,0.807,0.666,0.553,0.603,0.849,0.81
+SVM,0.798,0.662,0.492,0.564,0.801,0.823
