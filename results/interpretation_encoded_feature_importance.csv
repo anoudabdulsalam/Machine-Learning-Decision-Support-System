@@ -1,0 +1,46 @@
+Feature,Importance,Original_Feature
+cat__Contract_Month-to-month,0.3915159635655962,Contract
+num__tenure,0.16825044516337903,tenure
+cat__InternetService_Fiber optic,0.0841601002155045,InternetService
+cat__TechSupport_No,0.07401446516622165,TechSupport
+cat__OnlineSecurity_No,0.06719937777677658,OnlineSecurity
+num__MonthlyCharges,0.0656126876715622,MonthlyCharges
+num__TotalCharges,0.04722114847625168,TotalCharges
+cat__PaymentMethod_Electronic check,0.03676443398025977,PaymentMethod
+cat__MultipleLines_No,0.0112402167129168,MultipleLines
+cat__PaperlessBilling_No,0.010367330386906274,PaperlessBilling
+num__SeniorCitizen,0.010092222513871216,SeniorCitizen
+cat__Contract_Two year,0.007143209167861068,Contract
+cat__PaperlessBilling_Yes,0.007124927691296294,PaperlessBilling
+cat__Contract_One year,0.004156004005837114,Contract
+cat__OnlineBackup_No,0.004146742363295971,OnlineBackup
+cat__StreamingMovies_Yes,0.0034569425477502876,StreamingMovies
+cat__Dependents_No,0.0018380127663715615,Dependents
+cat__MultipleLines_No phone service,0.001231971812369672,MultipleLines
+cat__StreamingTV_No,0.0011482540744648451,StreamingTV
+cat__StreamingTV_Yes,0.0009932792577641695,StreamingTV
+cat__PhoneService_Yes,0.0005846136133407207,PhoneService
+cat__MultipleLines_Yes,0.0005521021688156614,MultipleLines
+cat__PaymentMethod_Bank transfer (automatic),0.0002627671765613227,PaymentMethod
+cat__Dependents_Yes,0.00023647993803047214,Dependents
+cat__PaymentMethod_Credit card (automatic),0.0002325725481904316,PaymentMethod
+cat__PaymentMethod_Mailed check,0.00016666116404049557,PaymentMethod
+cat__TechSupport_Yes,0.0001260775572973287,TechSupport
+cat__gender_Female,8.68867644259096e-05,gender
+cat__gender_Male,7.410375304068195e-05,gender
+cat__PhoneService_No,0.0,PhoneService
+cat__Partner_Yes,0.0,Partner
+cat__Partner_No,0.0,Partner
+cat__DeviceProtection_Yes,0.0,DeviceProtection
+cat__TechSupport_No internet service,0.0,TechSupport
+cat__OnlineBackup_Yes,0.0,OnlineBackup
+cat__OnlineSecurity_No internet service,0.0,OnlineSecurity
+cat__OnlineSecurity_Yes,0.0,OnlineSecurity
+cat__InternetService_No,0.0,InternetService
+cat__InternetService_DSL,0.0,InternetService
+cat__DeviceProtection_No internet service,0.0,DeviceProtection
+cat__DeviceProtection_No,0.0,DeviceProtection
+cat__OnlineBackup_No internet service,0.0,OnlineBackup
+cat__StreamingMovies_No,0.0,StreamingMovies
+cat__StreamingTV_No internet service,0.0,StreamingTV
+cat__StreamingMovies_No internet service,0.0,StreamingMovies
