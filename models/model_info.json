@@ -1,0 +1,38 @@
+{
+    "model_name": "Gradient Boosting",
+    "selection_metric": "PR-AUC",
+    "cross_validation_pr_auc": 0.6707697999819449,
+    "test_metrics": {
+        "Accuracy": 0.7955997161107168,
+        "Precision": 0.6546762589928058,
+        "Recall": 0.48663101604278075,
+        "F1": 0.558282208588957,
+        "ROC_AUC": 0.8343253506936371,
+        "PR_AUC": 0.6376724591166055
+    },
+    "random_seed": 30,
+    "cross_validation_folds": 5,
+    "training_samples": 5634,
+    "testing_samples": 1409,
+    "features": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+    ]
+}
