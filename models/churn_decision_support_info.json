@@ -1,0 +1,57 @@
+{
+    "phase": 6,
+    "model_name": "Gradient Boosting",
+    "threshold_selection": {
+        "method": "Stratified 5-fold out-of-fold predictions",
+        "optimization_metric": "F2-score",
+        "selected_threshold": 0.13,
+        "default_threshold": 0.5,
+        "random_seed": 30,
+        "cross_validation_folds": 5
+    },
+    "risk_categories": {
+        "low": {
+            "minimum": 0.0,
+            "maximum_exclusive": 0.3
+        },
+        "medium": {
+            "minimum": 0.3,
+            "maximum_exclusive": 0.6
+        },
+        "high": {
+            "minimum": 0.6,
+            "maximum": 1.0
+        }
+    },
+    "training_samples": 5634,
+    "testing_samples": 1409,
+    "test_metrics": {
+        "Default": {
+            "Accuracy": 0.7955997161107168,
+            "Precision": 0.6546762589928058,
+            "Recall": 0.48663101604278075,
+            "F1": 0.558282208588957,
+            "F2": 0.5129650507328072,
+            "ROC_AUC": 0.8343253506936371,
+            "PR_AUC": 0.6376724591166055
+        },
+        "Tuned": {
+            "Accuracy": 0.63875088715401,
+            "Precision": 0.41798298906439857,
+            "Recall": 0.9197860962566845,
+            "F1": 0.5747702589807853,
+            "F2": 0.7416990081931868,
+            "ROC_AUC": 0.8343253506936371,
+            "PR_AUC": 0.6376724591166055
+        }
+    },
+    "output_files": [
+        "results\\phase6_threshold_comparison.csv",
+        "results\\phase6_threshold_metrics.png",
+        "results\\phase6_test_predictions.csv",
+        "results\\phase6_test_metrics.csv",
+        "results\\phase6_risk_distribution.png",
+        "results\\phase6_customer_predictions.csv",
+        "results\\phase6_customer_risk_summary.csv"
+    ]
+}

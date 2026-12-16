@@ -1,0 +1,4 @@
+Risk_Category,Customer_Count,Average_Churn_Probability,Predicted_Churn_Count,Predicted_Churn_Percentage
+Low,868,0.10643737225441448,282,32.48847926267281
+Medium,349,0.43119644522608125,349,100.0
+High,192,0.7192602747245888,192,100.0
