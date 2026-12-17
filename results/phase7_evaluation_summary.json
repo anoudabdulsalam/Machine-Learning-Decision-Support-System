@@ -1,0 +1,88 @@
+{
+    "phase": 7,
+    "model_name": "Gradient Boosting",
+    "test_samples": 1409,
+    "selected_threshold": 0.13,
+    "threshold_comparison": {
+        "default": {
+            "threshold": 0.5,
+            "accuracy": 0.7956,
+            "precision": 0.6547,
+            "recall": 0.4866,
+            "f1": 0.5583,
+            "f2": 0.513,
+            "roc_auc": 0.8343,
+            "pr_auc": 0.6377
+        },
+        "optimized": {
+            "threshold": 0.13,
+            "accuracy": 0.6388,
+            "precision": 0.418,
+            "recall": 0.9198,
+            "f1": 0.5748,
+            "f2": 0.7417,
+            "roc_auc": 0.8343,
+            "pr_auc": 0.6377
+        }
+    },
+    "confusion_matrices": {
+        "default": [
+            [
+                939,
+                96
+            ],
+            [
+                192,
+                182
+            ]
+        ],
+        "optimized": [
+            [
+                556,
+                479
+            ],
+            [
+                30,
+                344
+            ]
+        ]
+    },
+    "risk_segmentation": [
+        {
+            "Risk_Category": "Low",
+            "Customer_Count": 868,
+            "Actual_Churners": 92,
+            "Actual_Churn_Rate": 10.599078341013826,
+            "Average_Predicted_Probability": 10.643737225441448
+        },
+        {
+            "Risk_Category": "Medium",
+            "Customer_Count": 349,
+            "Actual_Churners": 150,
+            "Actual_Churn_Rate": 42.97994269340974,
+            "Average_Predicted_Probability": 43.11964452260813
+        },
+        {
+            "Risk_Category": "High",
+            "Customer_Count": 192,
+            "Actual_Churners": 132,
+            "Actual_Churn_Rate": 68.75,
+            "Average_Predicted_Probability": 71.92602747245887
+        }
+    ],
+    "key_findings": {
+        "default_false_negatives": 192,
+        "optimized_false_negatives": 30,
+        "default_false_positives": 96,
+        "optimized_false_positives": 479,
+        "optimized_recall": 0.9198,
+        "optimized_f2": 0.7417
+    },
+    "output_files": [
+        "phase7_final_metrics.csv",
+        "phase7_confusion_matrices.png",
+        "phase7_error_analysis.csv",
+        "phase7_risk_evaluation.csv",
+        "phase7_risk_segmentation.png"
+    ]
+}
