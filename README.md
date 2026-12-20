@@ -59,10 +59,14 @@ ML-Decision-Support-System/
 ├── 01_explore.ipynb
 ├── 02_preprocessing.ipynb
 ├── 03_models.ipynb
-├── 03_model_training.ipynb
-├── 04_model_interpretation.ipynb
-├── 05_churn_prediction.ipynb
-├── 06_final_evaluation.ipynb
+├── 03a_knn_scratch.ipynb
+├── 03b_experiments.ipynb
+├── 04_model_training.ipynb
+├── 05_model_interpretation.ipynb
+├── 06_churn_prediction.ipynb
+├── 07_final_evaluation.ipynb
+├── 07a_robustness.ipynb
+├── app.py
 │
 ├── preprocessing.py
 ├── requirements.txt
@@ -73,15 +77,19 @@ ML-Decision-Support-System/
 
 The project is organized into seven development phases.
 
-| Phase | Description |
-|---|---|
-| Phase 1 | Data understanding and exploratory data analysis |
-| Phase 2 | Data preprocessing and stratified splitting |
-| Phase 3 | Classification model comparison |
-| Phase 4 | Model training and evaluation |
-| Phase 5 | Model interpretation and SHAP analysis |
-| Phase 6 | Churn prediction and decision support |
-| Phase 7 | Final evaluation and reporting |
+| Phase | Notebook                        | Description                                                   |
+| ----- | ------------------------------- | ------------------------------------------------------------- |
+| 1     | `01_explore.ipynb`              | Data understanding and exploratory data analysis              |
+| 2     | `02_preprocessing.ipynb`        | Stratified split and preprocessing pipeline                   |
+| 3     | `03_models.ipynb`               | Six classifiers compared with a baseline                      |
+| 3a    | `03a_knn_scratch.ipynb`         | KNN implemented from scratch and verified against sklearn     |
+| 3b    | `03b_experiments.ipynb`         | Experiments 1–3: raw vs scaled, feature selection/PCA, tuning |
+| 4     | `04_model_training.ipynb`       | Final model selection and training                            |
+| 5     | `05_model_interpretation.ipynb` | Feature importance and SHAP analysis                          |
+| 6     | `06_churn_prediction.ipynb`     | Threshold selection (Experiment 4) and risk categories        |
+| 7     | `07_final_evaluation.ipynb`     | Final test evaluation and error analysis                      |
+| 7a    | `07a_robustness.ipynb`          | Experiment 5: robustness to missing values, noise and shifts  |
+| App   | `app.py`                        | Streamlit decision support application                        |
 
 ## Selected Machine Learning Model
 
@@ -95,14 +103,14 @@ The model was evaluated using a held-out test dataset containing 1,409 customers
 
 The default classification threshold is 0.50.
 
-| Metric | Result |
-|---|---:|
-| Accuracy | 79.56% |
+| Metric    | Result |
+| --------- | -----: |
+| Accuracy  | 79.56% |
 | Precision | 65.47% |
-| Recall | 48.66% |
-| F1-score | 0.5583 |
-| ROC-AUC | 0.8343 |
-| PR-AUC | 0.6377 |
+| Recall    | 48.66% |
+| F1-score  | 0.5583 |
+| ROC-AUC   | 0.8343 |
+| PR-AUC    | 0.6377 |
 
 ### Optimized Threshold Performance
 
@@ -110,26 +118,26 @@ The classification threshold was optimized using stratified five-fold out-of-fol
 
 **Selected threshold: 0.13**
 
-| Metric | Result |
-|---|---:|
-| Accuracy | 63.88% |
+| Metric    | Result |
+| --------- | -----: |
+| Accuracy  | 63.88% |
 | Precision | 41.80% |
-| Recall | 91.98% |
-| F1-score | 0.5748 |
-| F2-score | 0.7417 |
-| ROC-AUC | 0.8343 |
-| PR-AUC | 0.6377 |
+| Recall    | 91.98% |
+| F1-score  | 0.5748 |
+| F2-score  | 0.7417 |
+| ROC-AUC   | 0.8343 |
+| PR-AUC    | 0.6377 |
 
 The optimized threshold prioritizes identifying potential churners. It increases recall substantially and reduces missed churn cases, at the cost of additional false-positive predictions.
 
 ### Confusion Matrix Comparison
 
-| Measure | Default (0.50) | Optimized (0.13) |
-|---|---:|---:|
-| True Negatives | 939 | 556 |
-| False Positives | 96 | 479 |
-| False Negatives | 192 | 30 |
-| True Positives | 182 | 344 |
+| Measure         | Default (0.50) | Optimized (0.13) |
+| --------------- | -------------: | ---------------: |
+| True Negatives  |            939 |              556 |
+| False Positives |             96 |              479 |
+| False Negatives |            192 |               30 |
+| True Positives  |            182 |              344 |
 
 The optimized threshold identifies 344 of the 374 actual churners, compared with 182 using the default threshold.
 
@@ -137,21 +145,21 @@ The optimized threshold identifies 344 of the 374 actual churners, compared with
 
 The decision support system categorizes customers into three risk levels based on their predicted churn probabilities.
 
-| Risk Category | Probability Range |
-|---|---|
-| Low Risk | Below 0.30 |
-| Medium Risk | 0.30 to below 0.60 |
-| High Risk | 0.60 and above |
+| Risk Category | Probability Range  |
+| ------------- | ------------------ |
+| Low Risk      | Below 0.30         |
+| Medium Risk   | 0.30 to below 0.60 |
+| High Risk     | 0.60 and above     |
 
 ### Risk Segmentation Evaluation
 
 The following results were obtained from the held-out test dataset.
 
 | Risk Category | Customers | Actual Churners | Actual Churn Rate | Average Predicted Probability |
-|---|---:|---:|---:|---:|
-| Low | 868 | 92 | 10.60% | 10.64% |
-| Medium | 349 | 150 | 42.98% | 43.12% |
-| High | 192 | 132 | 68.75% | 71.93% |
+| ------------- | --------: | --------------: | ----------------: | ----------------------------: |
+| Low           |       868 |              92 |            10.60% |                        10.64% |
+| Medium        |       349 |             150 |            42.98% |                        43.12% |
+| High          |       192 |             132 |            68.75% |                        71.93% |
 
 The observed churn rate increases consistently across the three risk categories, demonstrating the usefulness of the segmentation for prioritizing customer retention efforts.
 
@@ -183,35 +191,31 @@ Navigate to the project directory:
 cd Machine-Learning-Decision-Support-System
 ```
 
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the Virtual Environment
-
-For Windows PowerShell:
+### 2. Create and activate a virtual environment
 
 ```powershell
-.venv\Scripts\Activate.ps1
+python -m venv venv
+venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Launch Jupyter Notebook
+### 4. Run the notebooks
+
+Open the notebooks in VS Code (or Jupyter) and run them in the order shown in the table above,
+starting with `01_explore.ipynb`. The random seed is fixed to 30 in `preprocessing.py`.
+
+### 5. Run the application
 
 ```bash
-jupyter notebook
+streamlit run app.py
 ```
 
-Open the project notebooks and follow the development workflow, beginning with:
-
-`01_explore.ipynb`
+The browser opens automatically. Enter a customer's information and press **Predict**.
 
 **Note:** The project uses saved datasets, preprocessing pipelines, and trained model artifacts. Run the notebooks in the appropriate phase order when reproducing the complete workflow.
 
@@ -260,7 +264,6 @@ This project is distributed under the license included in this repository.
 
 **Omar Abumazen**
 **Anoud Abdulsalam**
-
 
 GitHub Repository:
 
