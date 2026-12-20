@@ -1,0 +1,3 @@
+Setting,accuracy,precision,recall,f1,roc_auc
+KNN - raw,0.769,0.584,0.454,0.51,0.751
+KNN - scaled,0.766,0.563,0.526,0.544,0.783
